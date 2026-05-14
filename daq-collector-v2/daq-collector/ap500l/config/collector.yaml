@@ -1,0 +1,37 @@
+vehicle_id: "U100-AP500L-01"
+
+kafka:
+  bootstrap_servers: "192.168.x.x:9092"   # 브로커 IP 입력
+  topic_telemetry: "v.telemetry"
+  topic_sensor: "v.sensor"
+
+imu_gnss:
+  host: "127.0.0.1"
+  port: 1111                               # BynavX1
+
+can:
+  port: 55535                              # UdpCAN
+
+# SSD 기록 (기본 비활성 - bag file은 자율주행 모델이 별도 기록)
+# enable-ssd.sh 실행 시 enabled: true 로 변경됨
+ssd:
+  enabled: false
+  mount: "/storage"
+
+# LiDAR 2대 (FalconK × 1 + RobinW × 1)
+lidars:
+  - name: "eth_e_a"
+    iface: "eth_e_a"
+    ip: "192.168.20.201"   # FalconK
+  - name: "eth_e_b"
+    iface: "eth_e_b"
+    ip: "192.168.20.202"   # RobinW
+
+# Camera 3대 (AP500L: GPU 없음 → /dev/videoX 직접 sw 인코딩)
+cameras:
+  - name: "cam_front"
+    device: "/dev/video0"
+  - name: "cam_left"
+    device: "/dev/video1"
+  - name: "cam_right"
+    device: "/dev/video2"

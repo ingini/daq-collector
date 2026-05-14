@@ -1,0 +1,62 @@
+vehicle_id: "U100-AP500-01"
+
+kafka:
+  bootstrap_servers: "192.168.x.x:9092"   # 브로커 IP 입력
+  topic_telemetry: "v.telemetry"
+  topic_sensor: "v.sensor"
+
+imu_gnss:
+  host: "127.0.0.1"
+  port: 1111                               # BynavX1
+
+can:
+  port: 55535                              # UdpCAN
+
+# SSD 기록 (기본 비활성 - bag file은 자율주행 모델이 별도 기록)
+# enable-ssd.sh 실행 시 enabled: true 로 변경됨
+ssd:
+  enabled: false
+  mount: "/storage"
+
+# LiDAR 5대 (FalconK × 1 + RobinW × 4)
+lidars:
+  - name: "eth_e_a"
+    iface: "eth_e_a"
+    ip: "192.168.20.201"   # FalconK
+  - name: "eth_e_b"
+    iface: "eth_e_b"
+    ip: "192.168.20.202"   # RobinW
+  - name: "eth_e_c"
+    iface: "eth_e_c"
+    ip: "192.168.20.203"   # RobinW
+  - name: "eth_e_d"
+    iface: "eth_e_d"
+    ip: "192.168.20.204"   # RobinW
+  - name: "eth_e_e"
+    iface: "eth_e_e"
+    ip: "192.168.20.205"   # RobinW
+
+# Camera 11대 (VPU → CPU UDP H.264 스트림)
+cameras:
+  - name: "cam_front_left_down"
+    port: 5000
+  - name: "cam_front_left_up"
+    port: 5001
+  - name: "cam_front_right_down"
+    port: 5002
+  - name: "cam_front_right_up"
+    port: 5003
+  - name: "cam_right_side_front"
+    port: 5004
+  - name: "cam_right_side_rear"
+    port: 5005
+  - name: "cam_rear_rear"
+    port: 5006
+  - name: "cam_left_side_rear"
+    port: 5007
+  - name: "cam_left_side_front"
+    port: 5008
+  - name: "cam_extra_01"
+    port: 5009
+  - name: "cam_extra_02"
+    port: 5010

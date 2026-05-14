@@ -1,0 +1,14 @@
+syntax = "proto3";
+package daq;
+
+// LiDAR / Camera payload header
+// value에는 raw binary (LiDAR=LZ4, Camera=H.264) 그대로
+message SensorHeader {
+  string vehicle_id   = 1;
+  string sensor_name  = 2;
+  uint64 hw_ts_us     = 3;
+  uint64 recv_ts_us   = 4;
+  uint64 frame_seq    = 5;
+  string codec        = 6;  // "lz4", "h264"
+  uint32 payload_size = 7;
+}

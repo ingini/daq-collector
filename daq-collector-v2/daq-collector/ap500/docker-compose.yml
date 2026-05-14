@@ -1,0 +1,12 @@
+services:
+  daq-collector:
+    image: daq-collector-ap500:${VERSION}
+    container_name: daq-collector
+    network_mode: host
+    privileged: true          # AF_PACKET raw socket 필요
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - ./config/collector.yaml:/app/config/collector.yaml:ro
+      - /storage:/storage     # SSD 마운트
+    restart: unless-stopped

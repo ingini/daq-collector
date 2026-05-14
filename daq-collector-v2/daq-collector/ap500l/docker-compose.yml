@@ -1,0 +1,16 @@
+services:
+  daq-collector:
+    image: daq-collector-ap500l:${VERSION}
+    container_name: daq-collector
+    network_mode: host
+    privileged: true
+    devices:
+      - /dev/video0:/dev/video0
+      - /dev/video1:/dev/video1
+      - /dev/video2:/dev/video2
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+      - ./config/collector.yaml:/app/config/collector.yaml:ro
+      - /storage:/storage
+    restart: unless-stopped

@@ -1,0 +1,38 @@
+syntax = "proto3";
+package daq;
+
+// IMU
+message ImuFrame {
+  string vehicle_id  = 1;
+  uint64 hw_ts_us    = 2;  // hardware timestamp (microseconds)
+  uint64 recv_ts_us  = 3;  // receive timestamp
+  double ax          = 4;
+  double ay          = 5;
+  double az          = 6;
+  double gx          = 7;
+  double gy          = 8;
+  double gz          = 9;
+}
+
+// GNSS
+message GnssFrame {
+  string vehicle_id  = 1;
+  uint64 hw_ts_us    = 2;
+  uint64 recv_ts_us  = 3;
+  double lat         = 4;
+  double lon         = 5;
+  double alt         = 6;
+  double heading     = 7;
+  double speed       = 8;
+  uint32 fix_type    = 9;
+  uint32 satellites  = 10;
+}
+
+// CAN
+message CanFrame {
+  string vehicle_id  = 1;
+  uint64 hw_ts_us    = 2;
+  uint64 recv_ts_us  = 3;
+  uint32 frame_id    = 4;
+  bytes  data        = 5;  // max 8 bytes
+}
